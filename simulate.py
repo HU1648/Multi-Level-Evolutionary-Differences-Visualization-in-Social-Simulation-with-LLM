@@ -1,5 +1,7 @@
 """Small, independent OpenAI-compatible simulation; not upstream reproduction."""
 import argparse, datetime, json, os, random, time, uuid
+import getpass
+import sys
 from pathlib import Path
 from openai import OpenAI
 
@@ -7,21 +9,51 @@ def now(): return datetime.datetime.now(datetime.timezone.utc).isoformat()
 
 def main():
     p=argparse.ArgumentParser(); p.add_argument('--model',required=True); p.add_argument('--seed',type=int,default=1); p.add_argument('--steps',type=int,default=2); p.add_argument('--temperature',type=float,default=0.7)
+    p.add_argument('--bailian-pilot', action='store_true', help='北京百炼免费额度首轮，交互式输入密钥')
     args=p.parse_args()
-    if not os.getenv('OPENAI_API_KEY'): raise SystemExit('缺少 OPENAI_API_KEY；没有发起模型请求。')
+    if args.bailian_pilot:
+        if args.steps != 2 or not sys.stdin.isatty():
+            raise SystemExit('请在交互式终端运行百炼首轮，步数为 2。')
+        print(f'请核对北京地域 {args.model} 的免费额度余额、有效期和已生效的用完即停开关。')
+        if input('已核对且额度充足时输入模型 Code 确认：').strip() != args.model:
+            raise SystemExit('已取消。')
+        key = getpass.getpass('百炼 API Key（输入隐藏，回车继续）：').strip()
+        if not key:
+            raise SystemExit('未输入密钥。')
+        client = OpenAI(api_key=key, base_url='https://dashscope.aliyuncs.com/compatible-mode/v1',
+                        max_retries=0, timeout=60)
+    else:
+        if not os.getenv('OPENAI_API_KEY'): raise SystemExit('缺少 OPENAI_API_KEY；没有发起模型请求。')
+        client = OpenAI(max_retries=0)
     if not 1<=args.steps<=20: raise SystemExit('步骤必须在 1 到 20 之间')
-    from openai import OpenAI
-    client=OpenAI(max_retries=0); rng=random.Random(args.seed); rid='real_'+uuid.uuid4().hex
+    rng=random.Random(args.seed); rid='real_'+uuid.uuid4().hex
     agents=[dict(agent_id='A',persona='夜间学习的学生',initial_opinion=1),dict(agent_id='B',persona='关注预算的学生',initial_opinion=-1),dict(agent_id='C',persona='尚未决定的学生',initial_opinion=0)]
     run=dict(run_id=rid,kind='real_llm',scenario='虚构校园讨论是否延长图书馆开放时间',model=args.model,temperature=args.temperature,prompt_version='campus-v1',memory='每个角色的完整交互文本',interaction_rule='随机抽取两个不同角色，第一位发言第二位接收',steps=args.steps,seed=args.seed,agents=agents,started=now(),complete=False,calls=0,input_tokens=0,output_tokens=0,retries=0)
     d=dict(runs=[run],states=[],events=[]); opinions={a['agent_id']:a['initial_opinion'] for a in agents}; memories={a['agent_id']:[] for a in agents}
     for a in agents: d['states'].append(dict(run_id=rid,time_step=0,agent_id=a['agent_id'],initial_opinion=a['initial_opinion'],opinion=a['initial_opinion'],source='configured_initial',status='initial'))
+    run['requests'] = []
+    if args.bailian_pilot:
+        run.update(provider='阿里云百炼（北京）', max_output_tokens_per_request=256, billing_status='待控制台核账')
     def call(prompt):
         run['calls']+=1
-        result=client.chat.completions.create(model=args.model,temperature=args.temperature,messages=[{'role':'user','content':prompt}])
-        if result.usage:
-            run['input_tokens']+=result.usage.prompt_tokens or 0; run['output_tokens']+=result.usage.completion_tokens or 0
-        return result.choices[0].message.content or ''
+        record = dict(time_step=t, role='speaker' if run['calls'] % 2 else 'receiver',
+                      input_tokens=None, output_tokens=None)
+        run['requests'].append(record)
+        started = time.monotonic()
+        options = {'max_tokens': 256} if args.bailian_pilot else {}
+        try:
+            result=client.chat.completions.create(model=args.model,temperature=args.temperature,messages=[{'role':'user','content':prompt}], **options)
+            if result.usage:
+                record.update(input_tokens=result.usage.prompt_tokens, output_tokens=result.usage.completion_tokens)
+            content = result.choices[0].message.content or ''
+            record.update(raw_text=content, response_id=result.id, model=result.model,
+                          finish_reason=result.choices[0].finish_reason)
+            return content
+        finally:
+            record['seconds'] = round(time.monotonic()-started, 3)
+            for field in ('input_tokens', 'output_tokens'):
+                values = [item[field] for item in run['requests']]
+                run[field] = sum(values) if None not in values else None
     start=time.monotonic(); out=Path('results')/rid; out.mkdir(parents=True,exist_ok=False)
     try:
         for t in range(1,args.steps+1):
