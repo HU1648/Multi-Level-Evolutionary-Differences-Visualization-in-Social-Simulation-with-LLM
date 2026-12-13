@@ -1,0 +1,444 @@
+{
+  "runs": [
+    {
+      "run_id": "demo_A",
+      "kind": "synthetic",
+      "scenario": "虚构校园图书馆延长开放时间",
+      "model": null,
+      "steps": 4,
+      "agents": [
+        {
+          "agent_id": "A",
+          "persona": "合成角色 A",
+          "initial_opinion": 0
+        },
+        {
+          "agent_id": "B",
+          "persona": "合成角色 B",
+          "initial_opinion": 0
+        },
+        {
+          "agent_id": "C",
+          "persona": "合成角色 C",
+          "initial_opinion": 0
+        }
+      ],
+      "seed": null,
+      "complete": true,
+      "note": "手工构造的已知差异，非 LLM 生成"
+    },
+    {
+      "run_id": "demo_B",
+      "kind": "synthetic",
+      "scenario": "虚构校园图书馆延长开放时间",
+      "model": null,
+      "steps": 4,
+      "agents": [
+        {
+          "agent_id": "A",
+          "persona": "合成角色 A",
+          "initial_opinion": 0
+        },
+        {
+          "agent_id": "B",
+          "persona": "合成角色 B",
+          "initial_opinion": 0
+        },
+        {
+          "agent_id": "C",
+          "persona": "合成角色 C",
+          "initial_opinion": 0
+        }
+      ],
+      "seed": null,
+      "complete": true,
+      "note": "手工构造的已知差异，非 LLM 生成"
+    }
+  ],
+  "states": [
+    {
+      "run_id": "demo_A",
+      "time_step": 0,
+      "agent_id": "A",
+      "initial_opinion": 0,
+      "opinion": 0,
+      "source": "synthetic_fixture",
+      "status": "initial"
+    },
+    {
+      "run_id": "demo_A",
+      "time_step": 0,
+      "agent_id": "B",
+      "initial_opinion": 0,
+      "opinion": 0,
+      "source": "synthetic_fixture",
+      "status": "initial"
+    },
+    {
+      "run_id": "demo_A",
+      "time_step": 0,
+      "agent_id": "C",
+      "initial_opinion": 0,
+      "opinion": 0,
+      "source": "synthetic_fixture",
+      "status": "initial"
+    },
+    {
+      "run_id": "demo_A",
+      "time_step": 1,
+      "agent_id": "A",
+      "initial_opinion": 0,
+      "opinion": 0,
+      "source": "synthetic_fixture",
+      "status": "carried_forward"
+    },
+    {
+      "run_id": "demo_A",
+      "time_step": 1,
+      "agent_id": "B",
+      "initial_opinion": 0,
+      "opinion": 0,
+      "source": "synthetic_fixture",
+      "status": "carried_forward"
+    },
+    {
+      "run_id": "demo_A",
+      "time_step": 1,
+      "agent_id": "C",
+      "initial_opinion": 0,
+      "opinion": 0,
+      "source": "synthetic_fixture",
+      "status": "carried_forward"
+    },
+    {
+      "run_id": "demo_A",
+      "time_step": 2,
+      "agent_id": "A",
+      "initial_opinion": 0,
+      "opinion": 1,
+      "source": "synthetic_fixture",
+      "status": "updated"
+    },
+    {
+      "run_id": "demo_A",
+      "time_step": 2,
+      "agent_id": "B",
+      "initial_opinion": 0,
+      "opinion": 0,
+      "source": "synthetic_fixture",
+      "status": "carried_forward"
+    },
+    {
+      "run_id": "demo_A",
+      "time_step": 2,
+      "agent_id": "C",
+      "initial_opinion": 0,
+      "opinion": 0,
+      "source": "synthetic_fixture",
+      "status": "carried_forward"
+    },
+    {
+      "run_id": "demo_A",
+      "time_step": 3,
+      "agent_id": "A",
+      "initial_opinion": 0,
+      "opinion": 1,
+      "source": "synthetic_fixture",
+      "status": "carried_forward"
+    },
+    {
+      "run_id": "demo_A",
+      "time_step": 3,
+      "agent_id": "B",
+      "initial_opinion": 0,
+      "opinion": 0,
+      "source": "synthetic_fixture",
+      "status": "carried_forward"
+    },
+    {
+      "run_id": "demo_A",
+      "time_step": 3,
+      "agent_id": "C",
+      "initial_opinion": 0,
+      "opinion": 0,
+      "source": "synthetic_fixture",
+      "status": "carried_forward"
+    },
+    {
+      "run_id": "demo_A",
+      "time_step": 4,
+      "agent_id": "A",
+      "initial_opinion": 0,
+      "opinion": 1,
+      "source": "synthetic_fixture",
+      "status": "carried_forward"
+    },
+    {
+      "run_id": "demo_A",
+      "time_step": 4,
+      "agent_id": "B",
+      "initial_opinion": 0,
+      "opinion": 0,
+      "source": "synthetic_fixture",
+      "status": "carried_forward"
+    },
+    {
+      "run_id": "demo_A",
+      "time_step": 4,
+      "agent_id": "C",
+      "initial_opinion": 0,
+      "opinion": 0,
+      "source": "synthetic_fixture",
+      "status": "carried_forward"
+    },
+    {
+      "run_id": "demo_B",
+      "time_step": 0,
+      "agent_id": "A",
+      "initial_opinion": 0,
+      "opinion": 0,
+      "source": "synthetic_fixture",
+      "status": "initial"
+    },
+    {
+      "run_id": "demo_B",
+      "time_step": 0,
+      "agent_id": "B",
+      "initial_opinion": 0,
+      "opinion": 0,
+      "source": "synthetic_fixture",
+      "status": "initial"
+    },
+    {
+      "run_id": "demo_B",
+      "time_step": 0,
+      "agent_id": "C",
+      "initial_opinion": 0,
+      "opinion": 0,
+      "source": "synthetic_fixture",
+      "status": "initial"
+    },
+    {
+      "run_id": "demo_B",
+      "time_step": 1,
+      "agent_id": "A",
+      "initial_opinion": 0,
+      "opinion": 0,
+      "source": "synthetic_fixture",
+      "status": "carried_forward"
+    },
+    {
+      "run_id": "demo_B",
+      "time_step": 1,
+      "agent_id": "B",
+      "initial_opinion": 0,
+      "opinion": 0,
+      "source": "synthetic_fixture",
+      "status": "carried_forward"
+    },
+    {
+      "run_id": "demo_B",
+      "time_step": 1,
+      "agent_id": "C",
+      "initial_opinion": 0,
+      "opinion": 0,
+      "source": "synthetic_fixture",
+      "status": "carried_forward"
+    },
+    {
+      "run_id": "demo_B",
+      "time_step": 2,
+      "agent_id": "A",
+      "initial_opinion": 0,
+      "opinion": 0,
+      "source": "synthetic_fixture",
+      "status": "carried_forward"
+    },
+    {
+      "run_id": "demo_B",
+      "time_step": 2,
+      "agent_id": "B",
+      "initial_opinion": 0,
+      "opinion": 1,
+      "source": "synthetic_fixture",
+      "status": "updated"
+    },
+    {
+      "run_id": "demo_B",
+      "time_step": 2,
+      "agent_id": "C",
+      "initial_opinion": 0,
+      "opinion": 0,
+      "source": "synthetic_fixture",
+      "status": "carried_forward"
+    },
+    {
+      "run_id": "demo_B",
+      "time_step": 3,
+      "agent_id": "A",
+      "initial_opinion": 0,
+      "opinion": 0,
+      "source": "synthetic_fixture",
+      "status": "carried_forward"
+    },
+    {
+      "run_id": "demo_B",
+      "time_step": 3,
+      "agent_id": "B",
+      "initial_opinion": 0,
+      "opinion": 1,
+      "source": "synthetic_fixture",
+      "status": "carried_forward"
+    },
+    {
+      "run_id": "demo_B",
+      "time_step": 3,
+      "agent_id": "C",
+      "initial_opinion": 0,
+      "opinion": 0,
+      "source": "synthetic_fixture",
+      "status": "carried_forward"
+    },
+    {
+      "run_id": "demo_B",
+      "time_step": 4,
+      "agent_id": "A",
+      "initial_opinion": 0,
+      "opinion": 0,
+      "source": "synthetic_fixture",
+      "status": "carried_forward"
+    },
+    {
+      "run_id": "demo_B",
+      "time_step": 4,
+      "agent_id": "B",
+      "initial_opinion": 0,
+      "opinion": 1,
+      "source": "synthetic_fixture",
+      "status": "carried_forward"
+    },
+    {
+      "run_id": "demo_B",
+      "time_step": 4,
+      "agent_id": "C",
+      "initial_opinion": 0,
+      "opinion": 0,
+      "source": "synthetic_fixture",
+      "status": "carried_forward"
+    }
+  ],
+  "events": [
+    {
+      "run_id": "demo_A",
+      "event_id": "demo_A-1",
+      "time_step": 1,
+      "speaker": "A",
+      "receiver": "C",
+      "before": 0,
+      "after": 0,
+      "message": "[合成] 我们可以讨论延长时间。",
+      "reply": "[合成] 我会考虑。",
+      "label_source": "synthetic_fixture",
+      "error": null,
+      "retries": 0
+    },
+    {
+      "run_id": "demo_A",
+      "event_id": "demo_A-2",
+      "time_step": 2,
+      "speaker": "B",
+      "receiver": "A",
+      "before": 0,
+      "after": 1,
+      "message": "[合成] 我们可以讨论延长时间。",
+      "reply": "[合成] 我比较支持。",
+      "label_source": "synthetic_fixture",
+      "error": null,
+      "retries": 0
+    },
+    {
+      "run_id": "demo_A",
+      "event_id": "demo_A-3",
+      "time_step": 3,
+      "speaker": "A",
+      "receiver": "C",
+      "before": 0,
+      "after": 0,
+      "message": "[合成] 我们可以讨论延长时间。",
+      "reply": "[合成] 我会考虑。",
+      "label_source": "synthetic_fixture",
+      "error": null,
+      "retries": 0
+    },
+    {
+      "run_id": "demo_A",
+      "event_id": "demo_A-4",
+      "time_step": 4,
+      "speaker": "A",
+      "receiver": "C",
+      "before": 0,
+      "after": 0,
+      "message": "[合成] 我们可以讨论延长时间。",
+      "reply": "[合成] 我会考虑。",
+      "label_source": "synthetic_fixture",
+      "error": null,
+      "retries": 0
+    },
+    {
+      "run_id": "demo_B",
+      "event_id": "demo_B-1",
+      "time_step": 1,
+      "speaker": "A",
+      "receiver": "C",
+      "before": 0,
+      "after": 0,
+      "message": "[合成] 我们可以讨论延长时间。",
+      "reply": "[合成] 我会考虑。",
+      "label_source": "synthetic_fixture",
+      "error": null,
+      "retries": 0
+    },
+    {
+      "run_id": "demo_B",
+      "event_id": "demo_B-2",
+      "time_step": 2,
+      "speaker": "A",
+      "receiver": "B",
+      "before": 0,
+      "after": 1,
+      "message": "[合成] 我们可以讨论延长时间。",
+      "reply": "[合成] 我比较支持。",
+      "label_source": "synthetic_fixture",
+      "error": null,
+      "retries": 0
+    },
+    {
+      "run_id": "demo_B",
+      "event_id": "demo_B-3",
+      "time_step": 3,
+      "speaker": "A",
+      "receiver": "C",
+      "before": 0,
+      "after": 0,
+      "message": "[合成] 我们可以讨论延长时间。",
+      "reply": "[合成] 我会考虑。",
+      "label_source": "synthetic_fixture",
+      "error": null,
+      "retries": 0
+    },
+    {
+      "run_id": "demo_B",
+      "event_id": "demo_B-4",
+      "time_step": 4,
+      "speaker": "A",
+      "receiver": "C",
+      "before": 0,
+      "after": 0,
+      "message": "[合成] 我们可以讨论延长时间。",
+      "reply": "[合成] 我会考虑。",
+      "label_source": "synthetic_fixture",
+      "error": null,
+      "retries": 0
+    }
+  ]
+}
